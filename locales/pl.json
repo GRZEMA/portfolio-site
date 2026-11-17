@@ -22,7 +22,8 @@
     "close": "Zamknij",
     "features": "Funkcje",
     "stack": "Stack",
-    "role": "Consultant · Full-stack developer"
+    "role": "Consultant · Full-stack developer",
+    "captchaRequired": "Potwierdź, że nie jesteś botem."
   },
   "home": {
     "role": "Full-stack developer",
@@ -224,7 +225,8 @@
       "invalid-time": "Ten termin nie jest dostępny. Wybierz inny.",
       "rate": "Za dużo próśb. Spróbuj za chwilę.",
       "email-config": "Poczta nie jest jeszcze skonfigurowana. Napisz bezpośrednio.",
-      "unexpected": "Nie udało się wysłać prośby. Spróbuj jeszcze raz albo napisz maila."
+      "unexpected": "Nie udało się wysłać prośby. Spróbuj jeszcze raz albo napisz maila.",
+      "captcha": "Weryfikacja anty-botowa nie powiodła się. Spróbuj ponownie."
     },
     "respond": {
       "acceptTitle": "Przyjąć to spotkanie?",

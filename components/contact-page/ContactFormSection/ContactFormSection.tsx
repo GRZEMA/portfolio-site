@@ -5,10 +5,16 @@ import Button from '../../multi-page-components/UI/Button'
 import { motion } from 'framer-motion'
 import { ModalContext } from '@/app/store/modal-context'
 import { useTranslation } from 'react-i18next'
+import Turnstile, {
+	TURNSTILE_SITE_KEY,
+	type TurnstileHandle,
+} from '../../multi-page-components/UI/Turnstile'
 
 const ContactFormSection = (): JSX.Element => {
 	const [isLoading, setIsLoading] = useState(false)
-	const { t } = useTranslation()
+	const { t, i18n } = useTranslation()
+	const [turnstileToken, setTurnstileToken] = useState('')
+	const turnstileRef = useRef<TurnstileHandle>(null)
 
 	const firstNameRef = useRef<HTMLInputElement>(null)
 	const lastNameRef = useRef<HTMLInputElement>(null)
@@ -51,6 +57,10 @@ const ContactFormSection = (): JSX.Element => {
 
 	const formSubmissionHandler = async (e: FormEvent) => {
 		e.preventDefault()
+		if (TURNSTILE_SITE_KEY && !turnstileToken) {
+			modalCtx.openModal(t('common.captchaRequired'), 'error')
+			return
+		}
 		setIsLoading(true)
 		try {
 			const res = await fetch('/api/send', {
@@ -65,6 +75,7 @@ const ContactFormSection = (): JSX.Element => {
 					phone: phoneRef.current?.value,
 					address: addressRef.current?.value,
 					message: messageRef.current?.value,
+					turnstileToken,
 				}),
 			})
 			const data: { error?: string | object; data?: string } = await res.json()
@@ -91,6 +102,7 @@ const ContactFormSection = (): JSX.Element => {
 				'error'
 			)
 		} finally {
+			turnstileRef.current?.reset()
 			setIsLoading(false)
 		}
 	}
@@ -132,6 +144,12 @@ const ContactFormSection = (): JSX.Element => {
 						ref={messageRef}
 						required
 						className={`${inputClasses} min-h-[160px] resize-y`}
+					/>
+					<Turnstile
+						ref={turnstileRef}
+						onToken={setTurnstileToken}
+						action='contact'
+						language={i18n.language?.startsWith('pl') ? 'pl' : 'en'}
 					/>
 					<div className='flex justify-center pt-2'>
 						<Button type='submit' size='lg' disabled={isLoading}>

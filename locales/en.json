@@ -22,7 +22,8 @@
     "close": "Close",
     "features": "Features",
     "stack": "Stack",
-    "role": "Consultant · Full-stack developer"
+    "role": "Consultant · Full-stack developer",
+    "captchaRequired": "Please complete the anti-bot check."
   },
   "home": {
     "role": "Full-stack developer",
@@ -224,7 +225,8 @@
       "invalid-time": "That time isn’t available. Pick another slot.",
       "rate": "Too many requests. Try again in a little while.",
       "email-config": "Email isn’t configured yet. Write to me directly instead.",
-      "unexpected": "Couldn’t send the request. Try again, or email me directly."
+      "unexpected": "Couldn’t send the request. Try again, or email me directly.",
+      "captcha": "The anti-bot check failed. Please try again."
     },
     "respond": {
       "acceptTitle": "Accept this appointment?",

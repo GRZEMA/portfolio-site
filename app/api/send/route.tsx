@@ -1,6 +1,7 @@
 import { EmailTemplate } from '@/components/email-template/email-template'
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
+import { clientIp, verifyTurnstile } from '@/lib/turnstile'
 
 const FROM_EMAIL =
 	process.env.RESEND_FROM_EMAIL ?? 'Portfolio <noreply@dawidkrzeminski.com>'
@@ -9,12 +10,19 @@ const TO_EMAIL = process.env.CONTACT_TO_EMAIL ?? 'dawidkrzmnsk@gmail.com'
 export const POST = async (req: Request) => {
 	try {
 		const body = await req.json()
-		const { firstName, lastName, email, phone, address, message } = body
+		const { firstName, lastName, email, phone, address, message, turnstileToken } = body
 
 		if (!firstName || !lastName || !email || !message) {
 			return NextResponse.json(
 				{ error: 'Please fill in all required fields' },
 				{ status: 400 }
+			)
+		}
+
+		if (!(await verifyTurnstile(turnstileToken, clientIp(req)))) {
+			return NextResponse.json(
+				{ error: 'Anti-bot verification failed. Please try again.' },
+				{ status: 403 }
 			)
 		}
 

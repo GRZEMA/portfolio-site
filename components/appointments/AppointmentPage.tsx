@@ -1,9 +1,13 @@
 'use client'
 
-import { FormEvent, useEffect, useMemo, useState } from 'react'
+import { FormEvent, useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import Button from '@/components/multi-page-components/UI/Button'
+import Turnstile, {
+	TURNSTILE_SITE_KEY,
+	type TurnstileHandle,
+} from '@/components/multi-page-components/UI/Turnstile'
 import {
 	DURATIONS,
 	OWNER_TIME_ZONE,
@@ -32,6 +36,8 @@ const AppointmentPage = (): JSX.Element => {
 	const [isLoading, setIsLoading] = useState(false)
 	const [error, setError] = useState('')
 	const [sent, setSent] = useState(false)
+	const [turnstileToken, setTurnstileToken] = useState('')
+	const turnstileRef = useRef<TurnstileHandle>(null)
 
 	useEffect(() => {
 		const current = new Date()
@@ -70,6 +76,10 @@ const AppointmentPage = (): JSX.Element => {
 			setError(t('appointments.pickTime'))
 			return
 		}
+		if (TURNSTILE_SITE_KEY && !turnstileToken) {
+			setError(t('common.captchaRequired'))
+			return
+		}
 		setIsLoading(true)
 		try {
 			const response = await fetch('/api/appointments', {
@@ -85,6 +95,7 @@ const AppointmentPage = (): JSX.Element => {
 					message,
 					locale,
 					website,
+					turnstileToken,
 				}),
 			})
 			const data: { data?: string; code?: string; error?: string } = await response.json()
@@ -97,6 +108,7 @@ const AppointmentPage = (): JSX.Element => {
 		} catch {
 			setError(t('appointments.errors.unexpected'))
 		} finally {
+			turnstileRef.current?.reset()
 			setIsLoading(false)
 		}
 	}
@@ -277,6 +289,12 @@ const AppointmentPage = (): JSX.Element => {
 									<span className='text-muted'> · {preview.timeZone}</span>
 								</p>
 							) : null}
+							<Turnstile
+								ref={turnstileRef}
+								onToken={setTurnstileToken}
+								action='appointment'
+								language={locale}
+							/>
 							{error ? (
 								<p className='text-center text-sm text-red-400' role='alert'>
 									{error}

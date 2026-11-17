@@ -3,16 +3,11 @@ import { createAppointmentId, appointmentSecret, signAppointment } from '@/lib/a
 import { parseAppointmentInput, toAppointment } from '@/lib/appointments/schema'
 import { sendGuestReceived, sendOwnerRequest } from '@/lib/appointments/mailer'
 import { siteUrlFrom } from '@/lib/appointments/site'
+import { clientIp, verifyTurnstile } from '@/lib/turnstile'
 
 export const runtime = 'nodejs'
 
 const hits = new Map<string, number[]>()
-
-function clientIp(req: Request): string {
-	const forwarded = req.headers.get('x-forwarded-for')
-	if (forwarded) return forwarded.split(',')[0]?.trim() || 'unknown'
-	return req.headers.get('x-real-ip') ?? 'unknown'
-}
 
 function isRateLimited(ip: string): boolean {
 	const now = Date.now()
@@ -31,7 +26,8 @@ export const POST = async (req: Request) => {
 		const body: unknown = await req.json()
 		const raw = body && typeof body === 'object' ? (body as Record<string, unknown>) : {}
 
-		if (isRateLimited(clientIp(req))) {
+		const ip = clientIp(req)
+		if (isRateLimited(ip)) {
 			return NextResponse.json(
 				{ error: 'Too many requests. Try again in a little while.', code: 'rate' },
 				{ status: 429 }
@@ -47,6 +43,13 @@ export const POST = async (req: Request) => {
 			return NextResponse.json(
 				{ error: 'Please check the form and try again.', code: parsed.code },
 				{ status: 400 }
+			)
+		}
+
+		if (!(await verifyTurnstile(raw.turnstileToken, ip))) {
+			return NextResponse.json(
+				{ error: 'Anti-bot verification failed. Please try again.', code: 'captcha' },
+				{ status: 403 }
 			)
 		}
 
