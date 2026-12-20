@@ -116,7 +116,7 @@ export async function sendGuestDecision(
 ) {
 	const details = appointmentDetails(appointment)
 	const polish = appointment.locale === 'pl'
-	const appointmentsUrl = new URL('/appointments', siteUrl).toString()
+	const appointmentsUrl = new URL(`/${appointment.locale === 'pl' ? 'pl' : 'en'}/appointments`, siteUrl).toString()
 	const accepted = decision === 'accepted'
 	const subject = accepted
 		? polish

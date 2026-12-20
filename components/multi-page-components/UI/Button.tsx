@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { ReactNode } from 'react'
+import { useLocalizedHref } from '@/components/i18n/useLocale'
 
 type ButtonVariant = 'primary' | 'ghost' | 'outline'
 type ButtonSize = 'md' | 'lg'
@@ -43,12 +44,13 @@ const Button = ({
 	disabled,
 	external,
 }: ButtonProps): JSX.Element => {
+	const localize = useLocalizedHref()
 	const classes = `inline-flex items-center justify-center gap-2 rounded-full font-sans ${sizeClasses[size]} ${variantClasses[variant]} disabled:cursor-not-allowed disabled:opacity-50 ${customClasses}`
 
 	if (href) {
 		return (
 			<Link
-				href={href}
+				href={external ? href : localize(href)}
 				className={classes}
 				{...(external
 					? { target: '_blank', rel: 'noopener noreferrer' }

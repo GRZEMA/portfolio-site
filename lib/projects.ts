@@ -9,15 +9,15 @@ export interface ProjectMeta {
 
 export const projectsMeta: ProjectMeta[] = [
 	{
+		id: 'lekcjo',
+		liveUrl: 'https://www.lekcjo.com/',
+		image: '/assets/projects/lekcjo.png',
+		accent: '#FFB86B',
+	},
+	{
 		id: 'spendbeacon',
 		liveUrl: 'https://spendbeacon.app/',
 		image: '/assets/projects/spendbeacon.png',
 		accent: '#3DFFC8',
-	},
-	{
-		id: 'lekcjo',
-		liveUrl: 'https://lekcjo.com/',
-		image: '/assets/projects/lekcjo.png',
-		accent: '#FFB86B',
 	},
 ]

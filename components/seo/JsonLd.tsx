@@ -1,18 +1,27 @@
 import { absoluteUrl, siteConfig } from '@/lib/seo'
+import { dictionaries } from '@/lib/dictionaries'
+import { localizePath, type Locale } from '@/lib/locale'
 
-export function JsonLd() {
+const Script = ({ data }: { data: object }) => (
+	<script
+		type='application/ld+json'
+		dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+	/>
+)
+
+export function JsonLd({ locale }: { locale: Locale }) {
+	const meta = dictionaries[locale].meta
+
 	const person = {
 		'@context': 'https://schema.org',
 		'@type': 'Person',
+		'@id': `${siteConfig.url}/#person`,
 		name: siteConfig.name,
 		url: siteConfig.url,
 		image: absoluteUrl('/assets/image-of-me.webp'),
 		email: siteConfig.email,
-		jobTitle: 'Full-stack Developer',
-		worksFor: {
-			'@type': 'Organization',
-			name: 'Awumba',
-		},
+		jobTitle: meta.jobTitle,
+		worksFor: { '@type': 'Organization', name: 'Awumba' },
 		address: {
 			'@type': 'PostalAddress',
 			addressLocality: 'Poznań',
@@ -20,6 +29,8 @@ export function JsonLd() {
 		},
 		sameAs: [siteConfig.linkedin, siteConfig.github],
 		knowsAbout: [
+			locale === 'pl' ? 'Wdrożenia AI' : 'AI implementation',
+			locale === 'pl' ? 'Automatyzacja procesów' : 'Process automation',
 			'React',
 			'Next.js',
 			'TypeScript',
@@ -33,31 +44,27 @@ export function JsonLd() {
 	const website = {
 		'@context': 'https://schema.org',
 		'@type': 'WebSite',
-		name: `${siteConfig.name} Portfolio`,
-		url: siteConfig.url,
-		description: siteConfig.description,
-		inLanguage: ['en', 'pl'],
-		author: {
-			'@type': 'Person',
-			name: siteConfig.name,
-		},
+		name: siteConfig.name,
+		url: absoluteUrl(localizePath(locale, '/')),
+		description: meta.homeDescription,
+		inLanguage: locale,
+		author: { '@id': `${siteConfig.url}/#person` },
 	}
 
 	const portfolio = {
 		'@context': 'https://schema.org',
 		'@type': 'ItemList',
-		name: 'Selected work',
+		name: dictionaries[locale].home.workTitle,
 		itemListElement: [
 			{
 				'@type': 'ListItem',
 				position: 1,
 				item: {
 					'@type': 'SoftwareApplication',
-					name: 'SpendBeacon',
-					url: 'https://spendbeacon.app/',
-					applicationCategory: 'FinanceApplication',
-					description:
-						'Personal finance SaaS with bank CSV import, budgets, and AI categorization.',
+					name: 'Lekcjo',
+					url: 'https://www.lekcjo.com/',
+					applicationCategory: 'EducationalApplication',
+					description: dictionaries[locale].portfolio.projects.lekcjo.tagline,
 				},
 			},
 			{
@@ -65,11 +72,10 @@ export function JsonLd() {
 				position: 2,
 				item: {
 					'@type': 'SoftwareApplication',
-					name: 'Lekcjo',
-					url: 'https://lekcjo.com/',
-					applicationCategory: 'EducationalApplication',
-					description:
-						'Scheduling, notes, and online lessons for tutors and students.',
+					name: 'SpendBeacon',
+					url: 'https://spendbeacon.app/',
+					applicationCategory: 'FinanceApplication',
+					description: dictionaries[locale].portfolio.projects.spendbeacon.tagline,
 				},
 			},
 		],
@@ -77,18 +83,34 @@ export function JsonLd() {
 
 	return (
 		<>
-			<script
-				type='application/ld+json'
-				dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
-			/>
-			<script
-				type='application/ld+json'
-				dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }}
-			/>
-			<script
-				type='application/ld+json'
-				dangerouslySetInnerHTML={{ __html: JSON.stringify(portfolio) }}
-			/>
+			<Script data={person} />
+			<Script data={website} />
+			<Script data={portfolio} />
 		</>
 	)
+}
+
+/** Structured data for the AI implementation offer (services page). */
+export function ServicesJsonLd({ locale }: { locale: Locale }) {
+	const services = dictionaries[locale].services
+	const data = {
+		'@context': 'https://schema.org',
+		'@type': 'Service',
+		name: dictionaries[locale].meta.servicesTitle,
+		serviceType: locale === 'pl' ? 'Wdrożenia AI i automatyzacja procesów' : 'AI implementation and process automation',
+		description: dictionaries[locale].meta.servicesDescription,
+		url: absoluteUrl(localizePath(locale, '/services')),
+		provider: { '@id': `${siteConfig.url}/#person` },
+		areaServed: { '@type': 'Country', name: 'Poland' },
+		audience: { '@type': 'BusinessAudience', name: services.audience },
+		hasOfferCatalog: {
+			'@type': 'OfferCatalog',
+			name: services.offerTitle,
+			itemListElement: services.offers.map((offer) => ({
+				'@type': 'Offer',
+				itemOffered: { '@type': 'Service', name: offer.title, description: offer.benefit },
+			})),
+		},
+	}
+	return <Script data={data} />
 }

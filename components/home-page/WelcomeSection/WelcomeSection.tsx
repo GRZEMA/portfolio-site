@@ -55,7 +55,7 @@ const WelcomeSection = (): JSX.Element => {
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ delay: 0.35 }}
 						className='mt-10 flex flex-wrap gap-3'>
-						<Button href='/portfolio' size='lg'>
+						<Button href='/services' size='lg'>
 							{t('home.ctaPrimary')}
 						</Button>
 						<Button href='/contact' variant='ghost' size='lg'>

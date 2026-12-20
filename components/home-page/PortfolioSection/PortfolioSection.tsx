@@ -6,9 +6,11 @@ import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { projectsMeta } from '@/lib/projects'
 import Button from '../../multi-page-components/UI/Button'
+import { useLocalizedHref } from '@/components/i18n/useLocale'
 
 const PortfolioSection = (): JSX.Element => {
 	const { t } = useTranslation()
+	const localize = useLocalizedHref()
 
 	return (
 		<section className='w-full py-20 sm:py-28'>
@@ -36,7 +38,7 @@ const PortfolioSection = (): JSX.Element => {
 							viewport={{ once: true }}
 							transition={{ delay: index * 0.1 }}
 							className='group overflow-hidden rounded-3xl border border-line bg-surface'>
-							<Link href={`/portfolio#${project.id}`} className='block'>
+							<Link href={localize(`/portfolio#${project.id}`)} className='block'>
 								<div className='relative aspect-[16/10] overflow-hidden'>
 									<Image
 										src={project.image}

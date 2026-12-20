@@ -7,6 +7,7 @@ import Logo from '../Logo/Logo'
 import Link from 'next/link'
 import { useTranslation } from 'react-i18next'
 import LanguageSwitcher from '@/components/i18n/LanguageSwitcher'
+import { useLocalizedHref } from '@/components/i18n/useLocale'
 
 interface DesktopNavProps {
 	openNav: () => void
@@ -15,19 +16,19 @@ interface DesktopNavProps {
 const DesktopNav = ({ openNav }: DesktopNavProps): JSX.Element => {
 	const pathname = usePathname()
 	const { t } = useTranslation()
+	const localize = useLocalizedHref()
 
 	const links = [
-		{ href: '/', label: t('nav.home') },
-		{ href: '/#about', label: t('nav.about') },
-		{ href: '/portfolio', label: t('nav.work') },
-		{ href: '/services', label: t('nav.services') },
-		{ href: '/appointments', label: t('nav.appointments') },
-		{ href: '/contact', label: t('nav.contact') },
+		{ href: localize('/'), label: t('nav.home') },
+		{ href: localize('/#about'), label: t('nav.about') },
+		{ href: localize('/portfolio'), label: t('nav.work') },
+		{ href: localize('/services'), label: t('nav.services') },
+		{ href: localize('/appointments'), label: t('nav.appointments') },
+		{ href: localize('/contact'), label: t('nav.contact') },
 	]
 
 	const isActive = (href: string) => {
-		if (href === '/') return pathname === '/'
-		if (href.startsWith('/#')) return false
+		if (href.includes('#')) return false
 		return pathname === href
 	}
 

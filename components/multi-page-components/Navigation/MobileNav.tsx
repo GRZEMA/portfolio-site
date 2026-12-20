@@ -6,6 +6,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faXmark } from '@fortawesome/free-solid-svg-icons'
 import { useTranslation } from 'react-i18next'
 import LanguageSwitcher from '@/components/i18n/LanguageSwitcher'
+import { useLocalizedHref } from '@/components/i18n/useLocale'
 import { useEffect } from 'react'
 
 interface MobileNavProps {
@@ -14,14 +15,15 @@ interface MobileNavProps {
 
 const MobileNav = ({ closeNav }: MobileNavProps): JSX.Element => {
 	const { t } = useTranslation()
+	const localize = useLocalizedHref()
 
 	const links = [
-		{ href: '/', label: t('nav.home') },
-		{ href: '/#about', label: t('nav.about') },
-		{ href: '/portfolio', label: t('nav.work') },
-		{ href: '/services', label: t('nav.services') },
-		{ href: '/appointments', label: t('nav.appointments') },
-		{ href: '/contact', label: t('nav.contact') },
+		{ href: localize('/'), label: t('nav.home') },
+		{ href: localize('/#about'), label: t('nav.about') },
+		{ href: localize('/portfolio'), label: t('nav.work') },
+		{ href: localize('/services'), label: t('nav.services') },
+		{ href: localize('/appointments'), label: t('nav.appointments') },
+		{ href: localize('/contact'), label: t('nav.contact') },
 	]
 
 	useEffect(() => {

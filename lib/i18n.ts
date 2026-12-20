@@ -1,47 +1,33 @@
 'use client'
 
-import i18n from 'i18next'
+import { createInstance, type i18n as I18nInstance } from 'i18next'
 import { initReactI18next } from 'react-i18next'
-import en from '@/locales/en.json'
-import pl from '@/locales/pl.json'
+import { dictionaries } from '@/lib/dictionaries'
+import type { Locale } from '@/lib/locale'
 
-export const languages = [
-	{ code: 'en', label: 'EN' },
-	{ code: 'pl', label: 'PL' },
-] as const
 
-export type LanguageCode = (typeof languages)[number]['code']
+const instances: Partial<Record<Locale, I18nInstance>> = {}
 
-const resources = {
-	en: { translation: en },
-	pl: { translation: pl },
-}
+/**
+ * One i18next instance per locale. The language comes from the URL
+ * (/pl, /en), so server and client render the same text.
+ */
+export function getI18n(locale: Locale): I18nInstance {
+	const cached = instances[locale]
+	if (cached) return cached
 
-if (!i18n.isInitialized) {
-	// Always boot in English so SSR and the first client render match.
-	// Preferred language is applied after mount in I18nProvider.
-	i18n.use(initReactI18next).init({
-		resources,
-		lng: 'en',
+	const instance = createInstance()
+	instance.use(initReactI18next).init({
+		resources: {
+			en: { translation: dictionaries.en },
+			pl: { translation: dictionaries.pl },
+		},
+		lng: locale,
 		fallbackLng: 'en',
 		supportedLngs: ['en', 'pl'],
 		interpolation: { escapeValue: false },
+		initAsync: false,
 	})
+	instances[locale] = instance
+	return instance
 }
-
-export function resolvePreferredLanguage(): LanguageCode {
-	if (typeof window === 'undefined') return 'en'
-
-	const stored = window.localStorage.getItem('portfolio-lang')
-	if (stored === 'pl' || stored === 'en') return stored
-
-	// Migrate from older i18next detector key if present
-	const legacy = window.localStorage.getItem('i18nextLng')?.toLowerCase() ?? ''
-	if (legacy.startsWith('pl')) return 'pl'
-	if (legacy.startsWith('en')) return 'en'
-
-	const browser = window.navigator.language?.toLowerCase() ?? ''
-	return browser.startsWith('pl') ? 'pl' : 'en'
-}
-
-export default i18n

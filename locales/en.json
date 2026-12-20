@@ -3,7 +3,7 @@
     "home": "Home",
     "about": "About",
     "work": "Work",
-    "services": "Services",
+    "services": "AI services",
     "appointments": "Book",
     "contact": "Contact",
     "openMenu": "Open menu",
@@ -26,14 +26,14 @@
     "captchaRequired": "Please complete the anti-bot check."
   },
   "home": {
-    "role": "Full-stack developer",
+    "role": "AI implementation & automation for small businesses",
     "availability": "Evenings & weekends · limited side projects",
-    "tagline": "I design and ship product-grade web apps — from polished interfaces to the APIs that power them.",
-    "ctaPrimary": "See my work",
-    "ctaSecondary": "Contact me",
+    "tagline": "I help small businesses hand repetitive work to AI: answering enquiries, retyping documents, putting together quotes. I build it myself — from the first call to a working tool.",
+    "ctaPrimary": "See what I can build",
+    "ctaSecondary": "Get in touch",
     "aboutTitle": "About",
     "aboutLead": "Frontend-oriented full-stack developer with 3 years of commercial experience.",
-    "aboutBody": "I work full-time as a Consultant at Awumba, building nearshore software for clients across React, Next.js, and .NET. Outside of that role I build my own products — SpendBeacon and Lekcjo — and occasionally take on small personal commissions in the evenings and on weekends: marketing pages, landing sites, and compact web systems. My day job always comes first.",
+    "aboutBody": "I work full-time as a Consultant at Awumba, building software in React, Next.js, and .NET. After hours I build my own products — Lekcjo and SpendBeacon — and implement AI and automations for small businesses. I work alone, with AI tools, so you talk directly to the person writing the code. Client work happens in the evenings and at weekends; my day job comes first.",
     "location": "Poznań Metropolitan Area, Poland",
     "skillsTitle": "What I work with",
     "skills": [
@@ -79,33 +79,40 @@
         "description": "Built a tutoring platform with scheduling, online classroom, shared notes, and homework — for solo tutors and small schools."
       }
     ],
-    "ctaBandTitle": "Small project for evenings or a weekend?",
-    "ctaBandBody": "Outside my full-time role I’m selectively open to personal commissions — marketing pages, landings, small systems, and scoped MVPs. Work happens in my free time only; capacity is limited and timelines stay honest.",
+    "ctaBandTitle": "Which task takes up most of your time?",
+    "ctaBandBody": "Describe it in a few sentences. I’ll tell you whether it can sensibly be automated — and if so, offer a short demo on your own example.",
     "ctaBandExamples": [
-      "Marketing & landing pages",
-      "Small web systems",
-      "MVP / prototype builds",
-      "Scoped feature work"
+      "Answering enquiries",
+      "Invoices & documents",
+      "Quotes from templates",
+      "Assistant on your data",
+      "Tool integrations"
     ],
-    "ctaBandButton": "Send a brief",
-    "ctaBandBook": "Book a call"
+    "ctaBandButton": "Describe the task",
+    "ctaBandBook": "Book a call",
+    "teaserEyebrow": "AI implementation",
+    "teaserTitle": "Less retyping, copy-pasting, and answering the same questions",
+    "teaserBody": "Most small businesses don’t need an “AI strategy”. They need one or two repetitive tasks to stop eating hours every week. That’s where I start.",
+    "teaserButton": "See services & process",
+    "teaserProcessTitle": "How it works"
   },
   "portfolio": {
     "title": "Work",
-    "subtitle": "Live products I’ve designed, built, and launched.",
-    "ctaTitle": "Want something similar?",
-    "ctaBody": "For a compact build that can fit evenings and weekends, send a short brief — I’ll say quickly whether I have capacity.",
+    "subtitle": "Products I designed, built, and launched on my own.",
+    "ctaTitle": "Want to build or automate something?",
+    "ctaBody": "Tell me what you’d like to improve. I’ll reply quickly with whether it’s a fit and how I’d approach it.",
     "projects": {
       "spendbeacon": {
         "name": "SpendBeacon",
-        "tagline": "Personal finance, budgets & bank CSV import",
-        "description": "A full-stack SaaS that turns bank CSV/Excel exports into clear spending insights. Free rules-based categorization; Premium AI maps unusual layouts, auto-categorizes merchants, and answers questions about your money.",
+        "tagline": "Personal budget with bank import and an AI assistant",
+        "description": "An app that shows how much you can safely spend today. Upload your account history (CSV or Excel) and it detects the format, categorizes transactions, and spots subscriptions. On Premium, AI categorizes unusual transactions and answers questions about your money.",
         "features": [
-          "CSV/Excel import for any bank (mBank, PKO BP, ING, and more)",
-          "Rules-based and AI categorization with learning from corrections",
-          "Safe-to-spend, budgets, subscription radar, and alerts",
-          "AI finance coach with merchant-level reports",
-          "Stripe subscriptions, JWT/OAuth auth, PWA, PL/EN i18n"
+          "CSV/Excel import from different banks with format and duplicate detection",
+          "AI categorization and a finance assistant (“Can I afford…?”)",
+          "Budgets, savings goals, subscription and price-rise detection",
+          "PDF reports and AI-written monthly summaries",
+          "Bank sync via Open Banking (PSD2) — in progress",
+          "Stripe subscriptions, Android app, PL/EN"
         ],
         "stack": [
           "Next.js",
@@ -120,79 +127,161 @@
       },
       "lekcjo": {
         "name": "Lekcjo",
-        "tagline": "Schedule, notes, and lessons in one place",
-        "description": "A platform for tutors and their students — booking, online classroom, and materials together. Parents pick open slots, lessons happen with video, board, and notebook in one window, and homework lands where it belongs — not in a chat thread.",
+        "tagline": "Tutoring system: schedule, payments, online classroom",
+        "description": "A SaaS that replaces spreadsheets, message threads, and chasing payments for private tutors. I built it alone — from the database, through payments, to the mobile app.",
         "features": [
-          "Scheduling with open slots parents can book",
-          "Online lesson room: video, board, and notebook",
-          "Lesson notes and homework shared with the student",
-          "Built for solo tutors and small schools — no marketplace fees",
-          "Clear pricing: Solo and School plans"
+          "Schedule and attendance, lesson packages deducted automatically",
+          "BLIK payments via Stripe Connect — money goes straight to the tutor",
+          "Parent portal and payment links",
+          "Online classroom (WebRTC): video, whiteboard, notebook, and homework",
+          "Invoices issued along the way",
+          "Android app"
         ],
         "stack": [
           "Next.js",
           "TypeScript",
-          "Tailwind CSS",
-          "Real-time classroom",
-          "Scheduling"
+          "Stripe Connect",
+          "BLIK",
+          "WebRTC",
+          "Android"
         ]
       }
     }
   },
   "services": {
-    "title": "Services",
-    "subtitle": "Occasional evening & weekend commissions — landings, small systems, scoped builds.",
-    "offerTitle": "What I can help with",
+    "title": "AI implementation for small businesses",
+    "subtitle": "I automate repetitive work in your business — with AI where it actually helps",
+    "offerTitle": "What I can do for your business",
     "offers": [
       {
-        "title": "Marketing & landing pages",
-        "description": "Polished campaign and product pages — clear design, fast delivery, no endless back-and-forth."
+        "title": "Answering emails and enquiries",
+        "description": "AI reads incoming emails and form enquiries, works out what they’re about, and drafts a reply based on your price list, FAQ, and past answers.",
+        "example": "A customer asks about availability and price — a ready draft is waiting in your inbox to check and send.",
+        "benefit": "Faster replies and no more writing the same thing over and over. You still decide what gets sent."
       },
       {
-        "title": "Small systems & tools",
-        "description": "Compact web apps and utilities: dashboards, forms, admin panels, and lightweight workflows."
+        "title": "Documents and quotes",
+        "description": "Pulling data out of invoices, orders, and PDFs into a spreadsheet or system. Assembling quotes and contracts from templates using a few details from the client.",
+        "example": "Supplier invoices from your inbox land in a spreadsheet with the amount, tax ID, and due date.",
+        "benefit": "Less manual retyping and fewer typos in your data."
       },
       {
-        "title": "Product web apps",
-        "description": "End-to-end Next.js applications — auth, billing, dashboards, and the flows users actually need."
+        "title": "An assistant on your company data",
+        "description": "An assistant that answers questions from your own documents: procedures, price list, offer, manuals. For your team or for customers on your website.",
+        "example": "A new team member asks the assistant how to handle a complaint instead of interrupting you.",
+        "benefit": "Company knowledge on hand, not only in your head."
       },
       {
-        "title": "Frontend craft",
-        "description": "Responsive React interfaces with strong typography, motion, and accessibility — built to ship."
+        "title": "Integrations and process automation",
+        "description": "I connect the tools you already use: forms, email, spreadsheets, CRM, calendar, invoicing. Data moves between them on its own, and you get notifications and summaries.",
+        "example": "A new form submission creates a CRM contact, sends a confirmation, and reminds you to follow up.",
+        "benefit": "Less copying between apps and fewer things slipping through the cracks."
       },
       {
-        "title": "Full-stack delivery",
-        "description": "APIs and data layers with FastAPI, .NET, PostgreSQL, Redis, and the glue that keeps products reliable."
-      },
-      {
-        "title": "Evenings & weekends only",
-        "description": "Personal commissions sit outside my full-time role. Capacity is limited; I only accept work that fits my free time."
+        "title": "MVPs and AI-powered apps",
+        "description": "When off-the-shelf tools aren’t enough, I build a custom web app: a client portal, a booking system, an internal tool with AI. Like Lekcjo and SpendBeacon.",
+        "example": "A simple portal where customers place orders and AI does a first check on them.",
+        "benefit": "A working product you can show customers or investors — not a slide deck."
       }
     ],
-    "whyTitle": "Why work with me",
-    "whyItems": [
-      "Three years of commercial delivery across React, Next.js, and .NET",
-      "I ship my own SaaS products — I know the full loop from idea to billing",
-      "Selective evening/weekend commissions: landings, small systems, MVPs",
-      "Clear capacity and honest timelines — day-job commitments come first",
-      "PL/EN bilingual — useful for Polish market products and international teams",
-      "Focus on maintainable code and practical scope"
+    "ctaTitle": "Let’s start with one task",
+    "ctaBody": "Tell me what repeats every week in your business and eats up time. I’ll reply with whether and how it can be automated.",
+    "ctaButton": "Get in touch",
+    "ctaBook": "Book a call",
+    "lead": "Emails asking the same questions, retyping invoices into a spreadsheet, quotes assembled by hand from five files. Much of this can now be handed to AI. I show you how it works on your own example, then implement and maintain it.",
+    "availabilityNote": "I take on implementations in the evenings and at weekends, outside my full-time job — so I work on a limited number of projects at a time.",
+    "audience": "Small businesses and sole traders",
+    "ctaPrimary": "Describe your task",
+    "ctaSecondary": "Book a call",
+    "offerSubtitle": "Specific tasks, not “digital transformation”. We always start with one process.",
+    "exampleLabel": "Example",
+    "benefitLabel": "What you get",
+    "casesTitle": "What I’ve already built",
+    "casesIntro": "I don’t have public client case studies yet. So I show two working products I built on my own — from the database to payments — and before any contract I build a demo on your example.",
+    "casesBuiltLabel": "What I built",
+    "casesRelevanceLabel": "What it means for you",
+    "cases": [
+      {
+        "id": "lekcjo",
+        "name": "Lekcjo",
+        "tagline": "SaaS for private tutors",
+        "url": "https://www.lekcjo.com",
+        "built": [
+          "Schedule, attendance, and lesson packages",
+          "BLIK payments via Stripe Connect",
+          "Parent portal",
+          "WebRTC online classroom (video, whiteboard, notebook)",
+          "Invoices and an Android app"
+        ],
+        "relevance": "I can build and maintain a complete system that handles real money and real users — not just plug in a chatbot."
+      },
+      {
+        "id": "spendbeacon",
+        "name": "SpendBeacon",
+        "tagline": "Personal budget with AI",
+        "url": "https://spendbeacon.app",
+        "built": [
+          "CSV/Excel statement import from different banks",
+          "AI transaction categorization",
+          "AI assistant answering money questions",
+          "AI-written monthly reports",
+          "Open Banking (PSD2) — in progress"
+        ],
+        "relevance": "It’s the same technique I use for business documents: AI reads messy data, organizes it, and answers questions about it."
+      }
     ],
-    "ctaTitle": "Have a compact brief?",
-    "ctaBody": "If it can live in evenings and weekends, send a short note — I’ll reply with fit, capacity, and next steps.",
-    "ctaButton": "Contact me",
-    "ctaBook": "Book a call"
+    "clientCasesTitle": "Client work",
+    "clientCases": [],
+    "processTitle": "How we’ll work together",
+    "steps": [
+      {
+        "title": "A call",
+        "description": "30 minutes, free. You tell me what takes up the most time. I’ll say plainly whether AI makes sense, whether a simple automation is better — or nothing at all."
+      },
+      {
+        "title": "A demo for your business",
+        "description": "I build a short demo on one real example from your business. You see the result before deciding on an implementation."
+      },
+      {
+        "title": "Implementation",
+        "description": "I connect it to your tools, we test it on real data, and I show you how to use it. Scope and price are agreed before we start."
+      },
+      {
+        "title": "Maintenance",
+        "description": "I keep it running, fix what comes up in practice, and extend it as new needs appear."
+      }
+    ],
+    "honestTitle": "Straight talk about terms",
+    "honestItems": [
+      {
+        "title": "Price",
+        "body": "I don’t publish a price list because cost depends on your tools and data volume. I quote after the demo — a fixed price for an agreed scope, not hourly billing."
+      },
+      {
+        "title": "Availability",
+        "body": "I have a full-time job, so I do implementations in the evenings and at weekends. I take few projects at a time and give realistic timelines."
+      },
+      {
+        "title": "Your data",
+        "body": "I tell you which AI services we use and where your data goes. The solution fits what you can and want to share."
+      },
+      {
+        "title": "AI isn’t everything",
+        "body": "If something can be done more simply without AI, or automation won’t pay off, I’ll say so on the first call."
+      }
+    ],
+    "ctaEmail": "or email me directly at"
   },
   "contact": {
     "title": "Contact",
-    "subtitle": "Personal commissions for evenings & weekends — or a quick hello.",
+    "subtitle": "Describe a task you’d like to automate — or just say hello.",
     "formTitle": "Send a message",
     "firstName": "First name",
     "lastName": "Last name",
     "email": "Email",
     "phone": "Phone (optional)",
     "address": "Company / city (optional)",
-    "message": "What’s on your mind?",
+    "message": "Which task takes up most of your time?",
     "success": "Message sent — I’ll get back to you soon.",
     "bookPrompt": "Prefer a live conversation?",
     "bookLink": "Request an appointment",
@@ -274,7 +363,7 @@
     }
   },
   "footer": {
-    "line1": "Selective evening & weekend commissions — landings, small systems, scoped builds.",
+    "line1": "AI implementation & automation for small businesses — evenings and weekends.",
     "line2": "Or write to",
     "thanks": "Thanks for stopping by."
   },
@@ -283,15 +372,16 @@
     "body": "This route doesn’t exist — let’s get you back."
   },
   "meta": {
-    "homeTitle": "Dawid Krzemiński | Full-stack Developer",
-    "homeDescription": "Consultant at Awumba and builder of SpendBeacon & Lekcjo. Occasional evening and weekend commissions: marketing pages and small systems.",
-    "portfolioTitle": "Work | Dawid Krzemiński",
-    "portfolioDescription": "SpendBeacon and Lekcjo — live products built by Dawid Krzemiński.",
-    "servicesTitle": "Services | Dawid Krzemiński",
-    "servicesDescription": "Evening and weekend commissions: marketing pages, small systems, MVPs, and full-stack builds.",
-    "contactTitle": "Contact | Dawid Krzemiński",
-    "contactDescription": "Get in touch about an evening/weekend commission or say hello.",
-    "appointmentsTitle": "Book a time | Dawid Krzemiński",
-    "appointmentsDescription": "Request an evening or weekend call. Confirmed appointments are added to Google Calendar."
+    "homeTitle": "Dawid Krzemiński – AI implementation & automation for small businesses",
+    "homeDescription": "I implement AI and automations for small businesses: email replies, documents and quotes, assistants on company data, integrations. Builder of Lekcjo and SpendBeacon.",
+    "portfolioTitle": "Work: Lekcjo & SpendBeacon | Dawid Krzemiński",
+    "portfolioDescription": "Lekcjo (tutoring system with BLIK payments and an online classroom) and SpendBeacon (AI budgeting) — products built solo by Dawid Krzemiński.",
+    "servicesTitle": "AI implementation & automation for small businesses | Dawid Krzemiński",
+    "servicesDescription": "AI for small businesses: automatic replies to emails and enquiries, document and quote handling, an assistant on your company data, tool integrations. Free call and a demo on your example.",
+    "contactTitle": "Contact – AI for your business | Dawid Krzemiński",
+    "contactDescription": "Describe a task you want to automate. I’ll tell you whether AI makes sense for your business and what it could look like.",
+    "appointmentsTitle": "Book a call | Dawid Krzemiński",
+    "appointmentsDescription": "Book a 30-minute call about automation in your business — evenings or weekends.",
+    "jobTitle": "Full-stack developer, AI implementation & automation"
   }
 }

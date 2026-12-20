@@ -1,9 +1,13 @@
+'use client'
+
 import Image from 'next/image'
 import Link from 'next/link'
+import { useLocalizedHref } from '@/components/i18n/useLocale'
 
 const Logo = (): JSX.Element => {
+	const href = useLocalizedHref()
 	return (
-		<Link href='/' className='group flex items-center gap-2'>
+		<Link href={href('/')} className='group flex items-center gap-2'>
 			<span className='relative h-9 w-9 overflow-hidden rounded-xl border border-signal/30 transition-transform group-hover:scale-105'>
 				<Image
 					src='/favicon-32.png'

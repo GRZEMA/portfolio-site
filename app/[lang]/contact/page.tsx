@@ -4,14 +4,16 @@ import ContactFormSection from '@/components/contact-page/ContactFormSection/Con
 import FindMeThereSection from '@/components/contact-page/FindMeThereSection/FindMeThereSection'
 import Modal from '@/components/multi-page-components/Modal/Modal'
 import { useContext } from 'react'
-import { ModalContext } from '../store/modal-context'
+import { ModalContext } from '../../store/modal-context'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
+import { useLocalizedHref } from '@/components/i18n/useLocale'
 import { useTranslation } from 'react-i18next'
 
 const ContactPage = () => {
 	const modalCtx = useContext(ModalContext)
 	const { t } = useTranslation()
+	const href = useLocalizedHref()
 
 	return (
 		<>
@@ -30,7 +32,7 @@ const ContactPage = () => {
 							</h1>
 							<p className='mt-6 max-w-2xl text-lg text-muted'>
 								{t('contact.bookPrompt')}{' '}
-								<Link href='/appointments' className='font-medium text-signal hover:underline'>
+								<Link href={href('/appointments')} className='font-medium text-signal hover:underline'>
 									{t('contact.bookLink')}
 								</Link>
 							</p>
